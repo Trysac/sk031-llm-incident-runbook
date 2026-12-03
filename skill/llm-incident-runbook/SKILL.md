@@ -1,6 +1,6 @@
 ---
 name: llm-incident-runbook
-description: "Triage LLM app incidents with a runbook (hallucination, cost spike, rate limit, stuck agent) and write a post-mortem of a failed agent run: timeline, root cause, actions."
+description: "Triage LLM app incidents with a runbook (hallucination, cost spike, rate limit, stuck agent) and write a post-mortem of a failed agent run: timeline, root cause, actions. Use when an LLM feature misbehaves in production or an agent run fails."
 ---
 
 # LLM Incident Runbook (Lite)
