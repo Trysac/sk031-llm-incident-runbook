@@ -1,30 +1,12 @@
 # Architecture
 
-## Purpose
+`llmincidentrunbook` is structured as a zero-dependency Go library with thin CLI entry points and self-contained POSIX skill packs:
 
-`github.com/Trysac/sk031-llm-incident-runbook` is a small, dependency-free Go library: Triage LLM app incidents with a runbook (hallucination, cost spike, rate limit, stuck agent) and write a post-mortem of a failed agent run: timeline, root cause, actions
-
-## Shape
-
-```text
-caller code --> package llmincidentrunbook (repository root)
-                    |
-                    +-- pure functions, no I/O, no global mutable state
-                    +-- internal/ (optional private helpers)
-```
-
-- **Public API**: every exported identifier of the root package. Unexported identifiers and
-  `internal/` packages may change without a major version.
-- **Errors**: invalid input returns an error; exported sentinel errors (such as `ErrBlank`) let
-  callers branch with `errors.Is`. The library never panics on input, prints or exits.
-- **Side effects**: none. If a feature needs I/O, accept an interface (`io.Reader` or a small
-  custom one) instead of opening resources, and record the choice in an ADR.
-
-## Quality contract
-
-`scripts/check` is the single definition of the gates; `fabrica.json` tells the factory and CI
-how to run it. See [TESTING.md](TESTING.md).
-
-## Decisions
-
-Architecture decisions are recorded in [decisions/](decisions/) as numbered ADRs.
+1. **Core Library (`llmincidentrunbook.go`)**:
+   - `ParseEvents`: Enforces `MaxInputBytes` (10 MiB), parses JSONL transcripts, normalizes timestamps to UTC (`RFC3339`), and performs a stable sort by timestamp and original line number.
+   - `AnalyzeTimeline`: Evaluates rules `SK031-R01` through `SK031-R05` deterministically and records `first_anomaly`.
+   - `BuildPostmortem` & `CheckPostmortem`: Generates blameless post-mortems in Markdown or JSON and verifies `SK031-R06` completeness.
+2. **CLI (`cmd/llm-incident` and `cmd/llm-incident-runbook`)**:
+   - Delegates to `RunCLI` with injected `FileReader` and `io.Writer` streams.
+3. **Skill Packs (`skill/llm-incident-runbook` and `pro/llm-incident-runbook`)**:
+   - Provide agent runbooks, checklists, and standalone POSIX `sh`/`awk` scripts.

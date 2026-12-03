@@ -1,0 +1,3 @@
+{"ts":"2025-03-01T10:00:00Z","type":"tool","tool":"sql_query","status":"error","error":"syntax error","tokens":100}
+{"ts":"2025-03-01T10:00:02Z","type":"retry","tool":"sql_query","status":"ok","tokens":100}
+{"ts":"2025-03-01T10:00:04Z","type":"final","tokens":100,"verified":true}
