@@ -1,0 +1,3 @@
+{"ts":"2025-03-01T10:00:00Z","type":"step","tool":"search","tokens":100,"status":"ok"}
+{"ts":"2025-03-01T10:00:02Z","type":"verify","tool":"verifier","tokens":110,"status":"ok"}
+{"ts":"2025-03-01T10:00:04Z","type":"final","tokens":90,"verified":true,"message":"verified answer"}

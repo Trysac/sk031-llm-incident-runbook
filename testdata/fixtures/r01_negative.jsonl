@@ -1,0 +1,4 @@
+{"ts":"2025-03-01T10:00:00Z","type":"step","tool":"api","strategy":"direct","error":"429 rate limit","tokens":100}
+{"ts":"2025-03-01T10:00:01Z","type":"retry","tool":"api","strategy":"backoff","error":"429 rate limit","tokens":100}
+{"ts":"2025-03-01T10:00:02Z","type":"fallback","tool":"cache","strategy":"cached","tokens":100}
+{"ts":"2025-03-01T10:00:03Z","type":"final","tokens":100,"verified":true}

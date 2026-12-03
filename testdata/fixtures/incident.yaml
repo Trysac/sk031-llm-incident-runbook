@@ -1,0 +1,7 @@
+id: INC-2025-031
+title: Repeated 429 Rate Limit Loop
+impact: Agent failed to complete task after 5 retries
+root_cause: Missing exponential backoff and fallback model on 429 errors
+owner: sres-llm
+action: Add token-bucket limiter and fallback tier
+due: 2025-04-01

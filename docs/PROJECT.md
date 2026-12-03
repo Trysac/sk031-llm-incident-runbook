@@ -1,26 +1,15 @@
-# Project record
+# Project
 
-## Objective
+`sk031-llm-incident-runbook` provides a deterministic CLI and agent skill pack for triaging LLM production incidents and writing structured post-mortems from agent transcripts.
 
-Triage LLM app incidents with a runbook (hallucination, cost spike, rate limit, stuck agent) and write a post-mortem of a failed agent run: timeline, root cause, actions
+## Factory run sk031 (measured from API usage)
 
-## Scope
+| Date (UTC) | Phase | Model | Batch | Input | Output | Cache write | Cache read | Cost (USD) |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-03 | generation | google/gemini-4-argon | yes | 6808 | 42902 | 0 | 0 | 0.8853 |
+| 2026-12-03 | generation | google/gemini-4-argon | yes | 6808 | 33673 | 0 | 0 | 0.7007 |
+| 2026-12-03 | generation | google/gemini-4-argon | yes | 6862 | 33471 | 0 | 0 | 0.6969 |
+| 2026-12-03 | fix-1 | google/gemini-3.8-flash | no | 113113 | 1234 | 0 | 157626 | 0.1013 |
+| 2026-12-03 | audit | google/gemini-3.8-flash | no | 121887 | 666 | 0 | 462150 | 0.1286 |
 
-- In scope: the public API documented in [README.md](../README.md), documented and tested.
-- Out of scope: anything that needs dependencies or I/O without an accepted ADR.
-
-## Timeline
-
-| Date | Event |
-|---|---|
-| 2026 | Repository created from the factory utility template. |
-
-## Effort metrics
-
-Measured values only; a value that has not been measured stays "pending measurement".
-
-| Metric | Value |
-|---|---|
-| Tokens (input / output) | pending measurement |
-| Hours (human) | pending measurement |
-| Cost (USD) | pending measurement |
+Total: $2.5127. Prices: vertex line, as measured by its adapter. Providers serve the current version of each model id, so the date tells which version answered; versions, launch stages and price sources per line are in the factory's model register (docs/MODELS.md).

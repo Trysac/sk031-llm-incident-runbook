@@ -1,55 +1,49 @@
 # llm-incident-runbook
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/Trysac/sk031-llm-incident-runbook.svg)](https://pkg.go.dev/github.com/Trysac/sk031-llm-incident-runbook)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/Trysac/sk031-llm-incident-runbook/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/sk031-llm-incident-runbook/actions/workflows/ci.yml)
-
-Triage LLM app incidents with a runbook (hallucination, cost spike, rate limit, stuck agent) and write a post-mortem of a failed agent run: timeline, root cause, actions
-
-## Problem
-
-Describe in two or three sentences the concrete problem this utility solves, who hits it, and what
-they do today without it. Replace this paragraph when the first real feature lands.
+Triage LLM app incidents with a runbook (hallucination, cost spike, rate limit, stuck agent) and write a post-mortem of a failed agent run: timeline, root cause, actions.
 
 ## Install
 
 ```sh
-go get github.com/Trysac/sk031-llm-incident-runbook
+go install github.com/Trysac/sk031-llm-incident-runbook/cmd/llm-incident@latest
 ```
-
-Requires Go 1.23 or newer. No dependencies outside the standard library.
 
 ## Usage
 
-```go
-package main
+Analyze an agent JSONL transcript, generate a post-mortem, and verify completeness:
 
-import (
-	"errors"
-	"fmt"
+```sh
+llm-incident timeline --in testdata/fixtures/r01_positive.jsonl --format json
+llm-incident postmortem --in testdata/fixtures/r01_positive.jsonl --meta testdata/fixtures/incident.yaml --format md
+llm-incident check --postmortem testdata/fixtures/r06_negative.md --format json
+```
 
-	"github.com/Trysac/sk031-llm-incident-runbook"
-)
+Example output (`timeline --format json`):
 
-func main() {
-	// Normalize trims surrounding whitespace and lower-cases the text.
-	out, _ := llmincidentrunbook.Normalize("  Hello World ")
-	fmt.Println(out) // -> "hello world"
-
-	// Blank input is rejected explicitly instead of returning an empty string.
-	if _, err := llmincidentrunbook.Normalize("   "); errors.Is(err, llmincidentrunbook.ErrBlank) {
-		fmt.Println("rejected:", err)
-	}
+```json
+{
+  "events": 5,
+  "anomalies": [
+    {
+      "rule": "SK031-R01",
+      "index": 3,
+      "ts": "2025-03-01T10:00:03Z",
+      "severity": "error",
+      "message": "error \"429 rate limit\" repeated 4 times without strategy change"
+    }
+  ],
+  "first_anomaly": 3
 }
 ```
 
-## Documentation
+Library usage:
 
-- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
-- [Testing](docs/TESTING.md) and [security](docs/SECURITY.md)
-- [Project record](docs/PROJECT.md) and [stack](docs/STACK.md)
-- [Changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md)
+```go
+rep, err := llmincidentrunbook.AnalyzeTimeline(data, llmincidentrunbook.DefaultConfig())
+```
 
-## License
+## Exit codes
 
-[MIT](LICENSE) (c) 2026 Miguel Gomez
+- `0`: No findings / post-mortem passes check.
+- `1`: Findings detected (`SK031-R01` through `SK031-R06`).
+- `2`: Usage error or invalid input (malformed JSONL, invalid timestamp, missing flags).

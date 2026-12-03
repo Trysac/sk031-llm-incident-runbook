@@ -1,0 +1,5 @@
+{"ts":"2025-03-01T10:00:00Z","type":"step","tokens":100}
+{"ts":"2025-03-01T10:00:01Z","type":"step","tokens":100}
+{"ts":"2025-03-01T10:00:02Z","type":"step","tokens":1000}
+{"ts":"2025-03-01T10:00:03Z","type":"step","tokens":100}
+{"ts":"2025-03-01T10:00:04Z","type":"final","tokens":100,"verified":true}
