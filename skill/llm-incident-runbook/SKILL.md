@@ -1,6 +1,8 @@
 ---
 name: llm-incident-runbook
 description: "Triage LLM app incidents with a runbook (hallucination, cost spike, rate limit, stuck agent) and write a post-mortem of a failed agent run: timeline, root cause, actions. Use when an LLM feature misbehaves in production or an agent run fails."
+metadata:
+  version: "1.0.0"
 ---
 
 # LLM Incident Runbook (Lite)
@@ -12,6 +14,14 @@ description: "Triage LLM app incidents with a runbook (hallucination, cost spike
 - "Write the post-mortem for this failed agent run"
 - "Reconstruct the agent timeline"
 - "We are receiving 429 rate limit errors"
+
+## When NOT to use
+
+- Defining SLOs and burn-rate alerts before incidents happen: use sre-runbooks-slo.
+- Incidents in non-LLM infrastructure (databases, Kubernetes, networking): use your service runbooks or sre-runbooks-slo.
+- A sustained cost trend rather than a spike: analyze it with llm-finops.
+- Systematic evaluation of agent runs across many transcripts: use agent-trajectory-evals.
+- Security incidents such as a leaked key: revoke and rotate first, then follow your security response process; agent-config-audit has a rotation plan for leaked tokens.
 
 ## Agent Flow
 
